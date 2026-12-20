@@ -1,4 +1,4 @@
-namespace core;
+namespace game_sprite_core;
 
 import std;
 

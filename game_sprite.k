@@ -1,7 +1,7 @@
 namespace game_sprite;
 
 import std;
-import .internal.core;
+import .internal.game_sprite_core;
 
 struct SpriteBatchSpec {
     sprite_count:  i64 = 5,
@@ -38,7 +38,7 @@ fn draw_sprites(req: SpriteBatchSpec&) -> SpriteBatchResult {
         ok:           true,
         rc:           0,
         batch_count:  batches,
-        vertex_count: core::quad_vertices(req.sprite_count),
-        index_count:  core::quad_indices(req.sprite_count),
+        vertex_count: game_sprite_core::quad_vertices(req.sprite_count),
+        index_count:  game_sprite_core::quad_indices(req.sprite_count),
     };
 }
