@@ -16,14 +16,14 @@ struct SpriteBatchResult {
     index_count:  i64  = 0,
 }
 
-fn sprite_diagnostic(rc: i64) -> const u8[:] {
+inline fn sprite_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "negative_sprite_count"; }
     if rc == 2 { return "invalid_batch_limit"; }
     return "unknown_error";
 }
 
-fn draw_sprites(req: SpriteBatchSpec&) -> SpriteBatchResult {
+inline fn draw_sprites(req: SpriteBatchSpec&) -> SpriteBatchResult {
     if req.sprite_count < 0 || req.sprite_count > 10000 {
         return SpriteBatchResult { ok: false, rc: 1, .. };
     }
